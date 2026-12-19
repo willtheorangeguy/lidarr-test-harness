@@ -7,3 +7,4 @@ for field in config['fields']:
     if field['name']=='apiKey':
         field['value']='fixture'
 api('indexer',config)
+(exchange/'search').unlink(missing_ok=True)

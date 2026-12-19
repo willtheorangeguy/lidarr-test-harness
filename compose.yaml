@@ -8,7 +8,7 @@ services:
     volumes: [config:/config, data:/data]
   runner:
     build: .
-    command: sleep infinity
+    command: python stub.py
     volumes: [config:/config, data:/data, exchange:/exchange]
   extension:
     build: .

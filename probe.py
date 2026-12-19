@@ -55,7 +55,8 @@ def seed():
 
 def effect(d):
     releases=api('release?albumId='+str(d['album']))
-    return any(r['indexer']=='Quartz' and r['title']=='Quartz Meadow - Amber Valley (2024) FLAC' for r in releases)
+    assert not (exchange/'unexpected').exists()
+    return (exchange/'search').exists() and any(r['indexer']=='Quartz' and r['title']=='Quartz Meadow - Amber Valley (2024) FLAC' for r in releases)
 action=sys.argv[1]
 if action=='ready':
     bootstrap()

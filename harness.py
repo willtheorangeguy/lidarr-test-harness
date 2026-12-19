@@ -57,6 +57,8 @@ elif action in ('test','up','seed'):
         print(result['runtime'])
         result['connect']=json.loads(run('exec','-T','runner','python','connect.py',capture=True))
         if action!='up':
+            from plugin import stage
+            stage(run)
             run('stop','app')
             run('exec','-T','runner','python','catalog.py')
             run('start','app')
