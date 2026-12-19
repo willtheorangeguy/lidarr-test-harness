@@ -1,5 +1,5 @@
 from client import *
-config=next(i for i in api('indexer/schema') if i['implementation']=='QuartzIndexer')
+config=next(i for i in api('indexer/schema') if i['implementation']==os.getenv('INDEXER_IMPLEMENTATION','QuartzIndexer'))
 config.update(name='Quartz',enableRss=False,enableAutomaticSearch=False,enableInteractiveSearch=True)
 for field in config['fields']:
     if field['name']=='baseUrl':

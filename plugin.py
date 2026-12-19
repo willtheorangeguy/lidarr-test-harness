@@ -28,5 +28,6 @@ def stage(run):
                 '-r:System.Private.CoreLib.dll,System.Runtime.dll,Lidarr.Core.dll,Lidarr.Common.dll,NLog.dll,FluentValidation.dll',
                 str(Path('Quartz.cs').resolve())],cwd=work,check=True)
         assert list(package.glob('Lidarr.Plugin.*.dll')), 'No plugin assembly'
-        run('cp',str(package),'runner:/plugin')
+        run('exec','-T','runner','mkdir','-p','/plugin')
+        run('cp',str(package)+'/.','runner:/plugin/')
 

@@ -14,7 +14,9 @@ metadata=int((exchange/'metadata').read_text())
 import subprocess, shutil
 target=Path('/config/plugins/local/quartz')
 target.mkdir(parents=True,exist_ok=True)
-for dll in Path('/plugin').glob('Lidarr.Plugin.*.dll'):
+for dll in Path('/plugin').glob('*.dll'):
+    if dll.name.startswith('Lidarr.') and not dll.name.startswith('Lidarr.Plugin.'):
+        raise ValueError('Remove bundled host assemblies')
     shutil.copy(dll,target)
 
 def uid(n):

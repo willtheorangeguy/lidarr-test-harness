@@ -15,7 +15,7 @@ def ready():
 def bootstrap():
     status = wait(ready)
     print(json.dumps({'version':status['version'],'name':status['appName'],'arch':os.uname().machine}))
-    assert status['version'].startswith(VERSION), status['version']
+    assert status['version']==VERSION, status['version']
     try:
         api('system/status',token='bad')
     except HTTPError as exc:
