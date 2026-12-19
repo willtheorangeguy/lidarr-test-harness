@@ -1,0 +1,4 @@
+APP="lidarr"
+PORT=8686
+API="v1"
+VERSION="4.0.0.5294"
